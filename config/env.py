@@ -1,0 +1,20 @@
+# config/env.py
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+class Settings(BaseSettings):
+    app_name: str = "turbo-backend"
+    debug: bool = False
+    log_level: str = "INFO"
+    environment: str = "development"
+    base_url: str = "https://openrouter.ai/api/v1"
+
+    # API Keys
+    anthropic_api_key: str = ""
+    openrouter_api_key: str = ""   # optional for now
+
+    # Database (placeholder)
+    database_url: str = "sqlite:///./dev.db"
+
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+settings = Settings()
