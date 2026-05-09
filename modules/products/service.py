@@ -1,4 +1,3 @@
-# modules/products/service.py
 from sqlalchemy.orm import Session
 from fastapi import HTTPException
 

@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from modules.users.model import User
 from modules.users.schema import UserCreate
 from config import logger
+from modules.auth.security import hash_password
 
 def get_user_by_id(db: Session, user_id: int) -> User:
     user = db.query(User).filter(User.id == user_id).first()
@@ -19,7 +20,7 @@ def create_user(db: Session, data: UserCreate) -> User:
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")
 
-    user = User(email=data.email, full_name=data.full_name)
+    user = User(email=data.email, full_name=data.full_name, hashed_password=hash_password(data.password))
     db.add(user)
     db.commit()
     db.refresh(user)

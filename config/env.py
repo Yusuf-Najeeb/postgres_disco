@@ -12,8 +12,13 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     openrouter_api_key: str = ""   # optional for now
 
-    # Database (placeholder)
-    database_url: str = "sqlite:///./dev.db"
+    # Database
+    database_url: str = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    # Auth
+    secret_key: str
+    algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
